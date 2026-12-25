@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jazmin Ordanez’s 19th birthday</title>
+<meta name="claude:search" content="A birthday party invitation for Jazmin Ordanez’s 19th birthday in Makati, in elegant gray and white. Guests see the date, time and venue, type their names, and send their RSVP to the host.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbfa;--ink:#35373b;--mid:#73767c;--soft:#e4e5e7;--card:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#232427;--ink:#f2f2f3;--mid:#b4b6bb;--soft:#3a3c41;--card:#2b2d31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#232427;--ink:#f2f2f3;--mid:#b4b6bb;--soft:#3a3c41;--card:#2b2d31;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.15rem/1.5 "Cormorant Garamond",Georgia,serif;text-align:center}
+main{max-width:30rem;margin:auto;padding:1rem}
+header{background:repeating-linear-gradient(90deg,var(--soft) 0 2rem,transparent 2rem 4rem);border-bottom:3px dashed var(--mid);padding:2.5rem .5rem 1.5rem}
+h1{font:400 clamp(2.6rem,13vw,4rem)/1.2 "Great Vibes",cursive;margin:0;background:var(--card);border-radius:10rem 10rem 1rem 1rem;padding:2.5rem .5rem 1rem;border:1px solid var(--mid)}
+.big{font-size:10rem;font-weight:700;line-height:1;margin:1rem 0 0}
+.script{font:400 2.2rem "Great Vibes",cursive;margin:0 0 1rem}
+dl,section{background:var(--card);border:1px solid var(--mid);outline:1px solid var(--soft);outline-offset:5px;border-radius:1.25rem;padding:1.25rem;margin:1.75rem 5px}
+dt{font:400 1.9rem "Great Vibes",cursive;color:var(--mid)}dd{margin:0 0 .75rem}
+a{color:inherit}
+h2{margin:0 0 .5rem;font-size:1.5rem}
+input,button{font:inherit;width:100%;box-sizing:border-box;border-radius:2rem;padding:.7rem 1rem;margin-top:.6rem}
+input{background:var(--bg);color:var(--ink);border:1px solid var(--mid)}
+button{background:var(--ink);color:var(--bg);border:0;font-weight:700;cursor:pointer}
+#msg{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Jazmin Ordanez</h1></header>
+<p>You’re invited to celebrate my birthday</p>
+<div class="big" aria-label="19th">19</div>
+<p class="script">Let’s celebrate!</p>
+<dl>
+<dt>When</dt><dd>Thursday, January 21, 2027<br>7:00 PM to 9:00 PM</dd>
+<dt>Where</dt><dd>The Alpha Suites<br>7232 Ayala Avenue Ext., Makati City 1209<br><a href="https://www.google.com/maps/search/?api=1&query=The+Alpha+Suites+Makati" target="_blank" rel="noopener">Open in Google Maps</a></dd>
+</dl>
+<p>More details will be announced.</p>
+<section>
+<h2>Are you coming?</h2>
+<label for="names">List your name, plus anyone coming with you</label>
+<input id="names" placeholder="e.g. Ana Cruz, Ben Reyes" autocomplete="name">
+<button id="go" type="button">Copy my RSVP</button>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('go').onclick=async()=>{
+  const n=$('names').value.trim();
+  if(!n){$('msg').textContent='Type your name first.';return}
+  const t='RSVP for Jazmin’s 19th birthday (Jan 21): '+n+' will be there!';
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied. Now paste it in a message to Jazmin.'}
+  catch(e){$('msg').textContent='Send this to Jazmin: '+t}
+};
+</script>
+</body>
+</html>
